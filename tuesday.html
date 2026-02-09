@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teusday</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgb(0, 0, 0) ;
+            color: white;
+        }
+         .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .star {
+            position: absolute;
+            background-color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 10px 2px rgba(255, 255, 255, 0.8),
+                0 0 20px 4px rgba(255, 255, 255, 0.4);
+            animation: rise linear infinite;
+        }
+        
+        @keyframes rise {
+            0% {
+               transform: translateY(100vh) scale(0.3);
+               opacity: 0.8;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+        h1{
+            position: absolute;
+            bottom: 90%;
+            color: rgb(251, 203, 238);
+            background-color: transparent;
+            backdrop-filter: blur(12px);
+            padding: 8px 20px;
+            border-bottom: 1px solid pink ;
+            border-radius: 15px;
+        }
+        .sessions-time{
+            background: transparent;
+            backdrop-filter: blur(10px);
+            padding: 10px 30px;
+            box-shadow: 0 0 15px pink;
+            border-radius: 5px;
+            border-bottom: 1px solid pink ;
+            border: 0 0 15px pink;
+            display: flex;
+            justify-content: space-between;
+            align-items:center;
+            width: 400px;
+            height: 400px;
+            overflow: hidden;
+        }
+     
+        .sessions-time i.button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 36px;
+            width: 36px;
+            background-color: rgba(255, 0, 179, 0.241);
+            border-radius: 50%;
+            line-height: 36px;
+            color: white;
+            font-size: 15px;
+            text-align: center;
+            transition: all 0.3s linear;
+            cursor: pointer;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+        i.button:active{
+            transform: scale(1.2) translateY(-50%);
+        }
+        i#prev{
+            left: 25px;
+        }
+        i#next{
+            right:25px
+        }
+        .sessions{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.5s ease;
+            width: 100%;
+            height: 100%;
+        }
+
+        .st{
+            text-align: center;
+            background: rgba(255, 0, 179, 0.271);
+            height: 254px;
+            width: 220px;
+            margin: 5px;
+            padding: 5px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items:center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            flex-shrink: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            
+        }
+        .st.active{
+            opacity: 1;
+        }
+        
+       
+    </style>
+</head>
+<body>
+    <div class="stars-container" id="starsContainer"></div>
+    <h1>Tuesday</h1>
+    <section class="sessions-time">
+        
+        <i class="fa-solid fa-arrow-left button" id="prev"></i>
+        <div class="sessions">
+            <div class="st active">08:30 - 10:00 <br>Cours <br> Math 4 <br>Pr.OULDHAMOUDA</div>
+            <div class="st">10:05 - 11:35 <br> Vide </div>
+            <div class="st">11:40 - 13:10 <br>TD <br> Computer science <br>Dr.BOUFENAR </div>
+            <div class="st">13:15 - 14:45 <br>Lunch time </div>
+            <div class="st">14:50 - 16:20 <br>Cours <br>Biophysique<br> Dr.BOUSSAHA </div>
+            <div class="st">16:25 - 17:55 <br>Cours <br>تاريخ الحزائر <br> Pr.HADJ ABDARRAHMEN </div>
+       
+        </div>
+        <i class="fa-solid fa-arrow-right button" id="next"></i>
+   </section>
+   <script>
+        const starsContainer = document.getElementById('starsContainer');
+        let starCount = 300; 
+        let stars = [];
+        function createStar() {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const startSize = Math.random() * 6 + 2;
+            star.style.width = `${startSize}px`;
+            star.style.height = `${startSize}px`;
+            const leftPos = Math.random() * 100;
+            star.style.left = `${leftPos}%`;
+            const duration = Math.random() * 10 + 10;
+            star.style.animationDuration = `${duration}s`;
+            const delay = Math.random() * 20;
+            star.style.animationDelay = `${delay}s`;
+            starsContainer.appendChild(star);
+            stars.push(star);
+            star.addEventListener('animationend', () => {
+                star.style.animation = 'none';
+                star.style.transform = `translateY(100vh) scale(0.3)`;
+                star.style.opacity = '0.8';
+                const newLeftPos = Math.random() * 100;
+                star.style.left = `${newLeftPos}%`;
+                const newSize = Math.random() * 6 + 2;
+                star.style.width = `${newSize}px`;
+                star.style.height = `${newSize}px`;
+                const newDuration = Math.random() * 10 + 10;
+                setTimeout(() => {
+                    star.style.animation = `rise ${newDuration}s linear infinite`;
+                }, 10);
+            });
+        }
+        function initStars() {
+            stars = [];
+            starsContainer.innerHTML = '';
+            for (let i = 0; i < starCount; i++) {
+                createStar();
+            }
+        }
+        initStars();
+        function adjustStarsCount() {
+            const screenArea = window.innerWidth * window.innerHeight;
+            const baseArea = 1920 * 1080;
+            let newCount = Math.floor(300 * (screenArea / baseArea));
+            newCount = Math.max(200, Math.min(newCount, 400));
+            if (newCount > starCount) {
+                
+                for (let i = starCount; i < newCount; i++) {
+                    createStar();
+                }
+            } else if (newCount < starCount) {
+                
+                const removeCount = starCount - newCount;
+                for (let i = 0; i < removeCount && stars.length > 0; i++) {
+                    const star = stars.pop();
+                    if (star) star.remove();
+                }
+            }
+            starCount = newCount;
+        }
+        window.addEventListener('resize', adjustStarsCount);
+        setInterval(() => {
+            stars.forEach(star => {
+                if (Math.random() > 0.7) {
+                    star.style.left = `${Math.random() * 100}%`;
+                }
+            });
+        }, 60000);
+
+        
+        const sessionItems = document.querySelectorAll('.st');
+        const prevButton = document.getElementById('prev');
+        const nextButton = document.getElementById('next');
+
+        let currentIndex = 0;
+        function updateActiveItem() {
+   
+            sessionItems.forEach(item => {
+            item.classList.remove('active');
+        });
+    
+        sessionItems[currentIndex].classList.add('active');
+        }
+
+
+        nextButton.addEventListener('click', () => {
+            if (currentIndex < sessionItems.length - 1) {
+                currentIndex++;
+                updateActiveItem();
+            }
+        });
+        prevButton.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateActiveItem();
+            }
+        });
+
+        updateActiveItem();
+    </script>
+    
+</body>
+</html>
